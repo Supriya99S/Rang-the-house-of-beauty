@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rang — The House of Beauty · Ghatkopar East, Mumbai</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --crimson:#7a2d3a;
+  --crimson-deep:#4a1520;
+  --blush:#c8717f;
+  --blush-pale:#f0d0d5;
+  --sand:#f5ede4;
+  --sand-mid:#e8d8cc;
+  --gold:#c8963c;
+  --gold-soft:rgba(200,150,60,0.15);
+  --charcoal:#1c1418;
+  --warm-mid:#7a5860;
+  --warm-muted:#b89a9e;
+  --white:#ffffff;
+  --off-white:#fdf8f5;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--charcoal);overflow-x:hidden;}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;padding:0 5vw;height:80px;display:flex;align-items:center;justify-content:space-between;transition:all 0.5s;}
+nav.scrolled{background:rgba(253,248,245,0.97);border-bottom:1px solid rgba(122,45,58,0.1);backdrop-filter:blur(16px);}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1.1;}
+.logo-main{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;letter-spacing:0.04em;color:var(--white);transition:color 0.5s;}
+nav.scrolled .logo-main{color:var(--crimson-deep);}
+.logo-sub{font-size:0.52rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.45);transition:color 0.5s;margin-top:2px;}
+nav.scrolled .logo-sub{color:var(--warm-muted);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+.nav-links a{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.2s;}
+nav.scrolled .nav-links a{color:var(--warm-mid);}
+.nav-links a:hover{color:var(--blush)!important;}
+.nav-pill{border:1px solid rgba(255,255,255,0.35)!important;padding:0.45rem 1.4rem;border-radius:40px;}
+nav.scrolled .nav-pill{border-color:var(--blush)!important;color:var(--blush)!important;}
+.nav-pill:hover{background:var(--blush)!important;border-color:var(--blush)!important;color:var(--white)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:1.5px;background:var(--white);transition:all 0.3s;display:block;}
+nav.scrolled .hamburger span{background:var(--charcoal);}
+
+/* ─── HERO ─── */
+.hero{height:100vh;min-height:700px;position:relative;overflow:hidden;display:flex;align-items:flex-end;}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1800&q=90');background-size:cover;background-position:center 25%;animation:zoomSlow 16s ease-out forwards;transform:scale(1.08);}
+@keyframes zoomSlow{to{transform:scale(1);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,20,24,0.96) 0%,rgba(28,20,24,0.5) 45%,rgba(28,20,24,0.15) 100%);}
+.hero-overlay-left{position:absolute;inset:0;background:linear-gradient(to right,rgba(74,21,32,0.6) 0%,transparent 55%);}
+.hero-content{position:relative;z-index:2;padding:0 5vw 8vh;width:100%;display:grid;grid-template-columns:1.15fr 0.85fr;align-items:flex-end;gap:5rem;}
+.hero-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.8rem;animation:riseUp 0.9s 0.2s both;}
+.hero-eyebrow-line{flex:0 0 32px;height:1px;background:var(--gold);}
+.hero-eyebrow-text{font-size:0.64rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(4.5rem,9vw,9.5rem);line-height:0.88;color:var(--white);margin-bottom:1rem;animation:riseUp 1s 0.35s both;}
+.hero-h1 em{font-style:italic;color:var(--blush-pale);display:block;}
+.hero-place{font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:2.2rem;animation:riseUp 1s 0.5s both;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:riseUp 1s 0.65s both;}
+.btn-gold{background:var(--gold);color:var(--white);padding:1rem 2.4rem;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;border-radius:40px;font-weight:500;transition:all 0.25s;font-family:'DM Sans',sans-serif;}
+.btn-gold:hover{background:var(--crimson);transform:translateY(-2px);}
+.btn-ghost{border:1px solid rgba(255,255,255,0.22);color:rgba(255,255,255,0.7);padding:1rem 2.4rem;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;border-radius:40px;transition:all 0.25s;font-family:'DM Sans',sans-serif;}
+.btn-ghost:hover{border-color:var(--blush);color:var(--blush);}
+.hero-right{display:flex;flex-direction:column;gap:1.2rem;animation:riseUp 1s 0.5s both;}
+.h-glass-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:1.4rem 1.6rem;display:flex;align-items:center;gap:1.2rem;}
+.hgc-icon{width:44px;height:44px;background:rgba(200,113,127,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--blush-pale);font-size:1.1rem;flex-shrink:0;}
+.hgc-val{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--white);line-height:1;}
+.hgc-label{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);line-height:1.5;margin-top:2px;}
+@keyframes riseUp{from{opacity:0;transform:translateY(35px);}to{opacity:1;transform:translateY(0);}}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:0.6rem;animation:riseUp 1s 1.2s both;}
+.scroll-text{font-size:0.58rem;letter-spacing:0.24em;text-transform:uppercase;color:rgba(255,255,255,0.3);}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,0.3),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+/* ─── STRIP ─── */
+.strip{background:var(--crimson-deep);padding:1.6rem 5vw;display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;}
+.strip-item{display:flex;align-items:center;gap:0.8rem;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.45);padding:0.5rem 2.5rem;}
+.strip-item i{color:var(--blush-pale);font-size:0.9rem;}
+.strip-div{width:1px;height:22px;background:rgba(255,255,255,0.08);}
+
+/* ─── ABOUT ─── */
+.about-section{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;}
+.about-visual{position:relative;overflow:hidden;}
+.about-visual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 10s ease;}
+.about-visual:hover img{transform:scale(1.04);}
+.about-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(140deg,rgba(74,21,32,0.3) 0%,transparent 55%);}
+.about-float{position:absolute;bottom:3.5rem;left:3.5rem;z-index:2;background:var(--white);border-radius:20px;padding:2rem 2.2rem;box-shadow:0 24px 60px rgba(28,20,24,0.18);}
+.af-big{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:600;color:var(--crimson);line-height:1;display:block;}
+.af-label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm-muted);margin-top:6px;line-height:1.7;}
+.about-content{padding:7rem 5vw 7rem 5rem;display:flex;flex-direction:column;justify-content:center;background:var(--sand);}
+.eyebrow{font-size:0.64rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--blush);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.9rem;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--blush);}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,4vw,3.8rem);color:var(--charcoal);line-height:1.05;margin-bottom:1.6rem;}
+.section-title em{font-style:italic;color:var(--crimson);}
+.about-p{font-size:0.93rem;color:var(--warm-mid);line-height:2;font-weight:300;margin-bottom:1.1rem;}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;margin:2rem 0;}
+.ah-item{display:flex;align-items:flex-start;gap:0.8rem;padding:1.1rem 1.2rem;background:rgba(200,113,127,0.07);border-radius:12px;border:1px solid rgba(200,113,127,0.12);}
+.ah-dot{width:28px;height:28px;min-width:28px;background:rgba(200,113,127,0.13);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--blush);font-size:0.75rem;margin-top:1px;}
+.ah-text{font-size:0.78rem;color:var(--warm-mid);line-height:1.5;}
+
+/* ─── SERVICES ─── */
+.services-section{padding:7rem 5vw;background:var(--white);}
+.svc-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;gap:2rem;flex-wrap:wrap;}
+.svc-head-right{font-size:0.78rem;color:var(--warm-muted);max-width:280px;line-height:1.8;font-weight:300;text-align:right;}
+
+/* Mosaic layout */
+.svc-mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:260px;gap:1.2rem;}
+.sm-item{position:relative;overflow:hidden;border-radius:18px;}
+.sm-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s ease;}
+.sm-item:hover img{transform:scale(1.09);}
+.sm-item:nth-child(1){grid-column:1/5;grid-row:1/3;}
+.sm-item:nth-child(2){grid-column:5/9;grid-row:1/2;}
+.sm-item:nth-child(3){grid-column:9/13;grid-row:1/2;}
+.sm-item:nth-child(4){grid-column:5/8;grid-row:2/3;}
+.sm-item:nth-child(5){grid-column:8/13;grid-row:2/3;}
+.sm-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,20,24,0.9) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem 1.4rem;}
+.sm-tag{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--blush-pale);margin-bottom:0.4rem;}
+.sm-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--white);line-height:1.2;}
+.sm-services{font-size:0.7rem;color:rgba(255,255,255,0.45);margin-top:0.4rem;line-height:1.8;font-weight:300;}
+
+/* ─── EXPERIENCE ─── */
+.exp-section{position:relative;min-height:85vh;display:flex;align-items:center;overflow:hidden;}
+.exp-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=1800&q=90');background-size:cover;background-position:center;}
+.exp-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(28,20,24,0.97) 40%,rgba(28,20,24,0.6) 100%);}
+.exp-content{position:relative;z-index:2;padding:6rem 5vw;max-width:660px;}
+.gold-eyebrow{font-size:0.64rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.9rem;}
+.gold-eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);}
+.exp-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,6rem);color:var(--white);line-height:0.9;margin-bottom:1.5rem;}
+.exp-h2 em{font-style:italic;color:var(--gold);}
+.exp-desc{font-size:0.95rem;color:rgba(255,255,255,0.45);line-height:1.95;font-weight:300;margin-bottom:3rem;}
+.exp-pillars{display:flex;flex-direction:column;gap:1.2rem;margin-bottom:3rem;}
+.pillar{display:flex;gap:1.4rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,0.05);}
+.pillar:last-child{border:none;padding:0;}
+.pillar-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:rgba(200,150,60,0.18);line-height:1;min-width:40px;}
+.pillar-title{font-size:0.9rem;color:var(--white);font-weight:500;margin-bottom:0.25rem;}
+.pillar-desc{font-size:0.74rem;color:rgba(255,255,255,0.32);line-height:1.65;font-weight:300;}
+
+/* ─── GALLERY ─── */
+.gallery-section{padding:7rem 5vw;background:var(--sand);}
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:360px 240px;gap:1.2rem;margin-top:3.5rem;}
+.g-item{position:relative;overflow:hidden;border-radius:16px;}
+.g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s ease,filter 0.3s;filter:saturate(0.88);}
+.g-item:hover img{transform:scale(1.08);filter:saturate(1.12);}
+.g-item:nth-child(1){grid-column:1;grid-row:1;}
+.g-item:nth-child(2){grid-column:2;grid-row:1;}
+.g-item:nth-child(3){grid-column:3;grid-row:1;}
+.g-item:nth-child(4){grid-column:1;grid-row:2;}
+.g-item:nth-child(5){grid-column:2/4;grid-row:2;}
+.g-hover-label{position:absolute;bottom:0;left:0;right:0;padding:3rem 1.4rem 1.2rem;background:linear-gradient(transparent,rgba(28,20,24,0.75));font-size:0.66rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.8);opacity:0;transition:opacity 0.3s;}
+.g-item:hover .g-hover-label{opacity:1;}
+.insta-strip{margin-top:2.5rem;display:flex;align-items:center;justify-content:center;gap:0.8rem;font-size:0.75rem;color:var(--warm-muted);font-weight:300;}
+.insta-strip a{color:var(--blush);text-decoration:none;font-weight:500;display:flex;align-items:center;gap:0.4rem;}
+.insta-strip a:hover{color:var(--crimson);}
+
+/* ─── REVIEWS ─── */
+.reviews-section{padding:7rem 5vw;background:var(--white);}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem;}
+.r-card{background:var(--sand);border-radius:22px;padding:2.6rem;position:relative;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;}
+.r-card::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(200,113,127,0.09) 0%,transparent 70%);pointer-events:none;}
+.r-card:hover{transform:translateY(-7px);box-shadow:0 30px 70px rgba(200,113,127,0.12);}
+.r-stars{font-size:0.72rem;color:var(--gold);letter-spacing:0.08em;margin-bottom:1.2rem;}
+.r-quote{font-family:'Cormorant Garamond',serif;font-size:1.08rem;color:var(--charcoal);line-height:1.75;font-style:italic;margin-bottom:1.8rem;}
+.r-divider{width:28px;height:1px;background:var(--blush-pale);margin-bottom:1.2rem;}
+.r-name{font-size:0.82rem;font-weight:500;color:var(--charcoal);}
+.r-meta{font-size:0.66rem;color:var(--warm-muted);margin-top:0.2rem;}
+.r-verified{position:absolute;top:1.6rem;right:1.6rem;background:var(--white);border:1px solid rgba(200,113,127,0.2);border-radius:20px;padding:0.28rem 0.9rem;font-size:0.57rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--blush);}
+.reviews-cta{text-align:center;margin-top:3.5rem;}
+.reviews-cta a{font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--blush);text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem;transition:color 0.2s;}
+.reviews-cta a:hover{color:var(--crimson);}
+
+/* ─── CONTACT / MAP ─── */
+.contact-section{display:grid;grid-template-columns:1fr 1fr;min-height:82vh;}
+.contact-img{position:relative;overflow:hidden;}
+.contact-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 10s ease;}
+.contact-img:hover img{transform:scale(1.04);}
+.contact-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 50%,var(--off-white) 100%);}
+.contact-body{padding:6rem 5vw 6rem 4rem;display:flex;flex-direction:column;justify-content:center;background:var(--off-white);}
+.info-card{background:var(--white);border-radius:18px;padding:1.8rem 2rem;margin-bottom:2rem;border-left:3px solid var(--blush);box-shadow:0 8px 32px rgba(200,113,127,0.06);}
+.info-row{display:flex;align-items:flex-start;gap:1rem;font-size:0.82rem;color:var(--warm-mid);line-height:1.6;padding:0.5rem 0;}
+.info-row:not(:last-child){border-bottom:1px solid var(--sand-mid);}
+.info-row i{color:var(--blush);width:16px;margin-top:3px;flex-shrink:0;}
+.info-row strong{color:var(--charcoal);display:block;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2px;}
+.cta-block{display:flex;flex-direction:column;gap:0.9rem;}
+.cta-wa{display:flex;align-items:center;justify-content:center;gap:0.8rem;background:#25D366;color:var(--white);padding:1rem 2rem;border-radius:40px;text-decoration:none;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;transition:all 0.25s;}
+.cta-wa:hover{background:#1eaa55;transform:translateY(-2px);}
+.cta-maps{display:flex;align-items:center;justify-content:center;gap:0.8rem;background:transparent;color:var(--blush);padding:1rem 2rem;border-radius:40px;text-decoration:none;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;border:1.5px solid var(--blush);transition:all 0.25s;}
+.cta-maps:hover{background:var(--blush);color:var(--white);}
+
+/* ─── MAP ─── */
+.map-wrap{height:420px;position:relative;overflow:hidden;}
+.map-wrap iframe{width:100%;height:100%;border:none;display:block;filter:grayscale(15%) saturate(0.9);}
+.map-card{position:absolute;top:2rem;left:2rem;background:var(--white);border-radius:18px;padding:1.6rem 2rem;box-shadow:0 10px 40px rgba(28,20,24,0.15);max-width:270px;}
+.mc-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--charcoal);margin-bottom:0.4rem;font-weight:600;}
+.mc-sub{font-size:0.72rem;color:var(--warm-muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.6rem;}
+.mc-addr{font-size:0.76rem;color:var(--warm-mid);line-height:1.65;font-weight:300;margin-bottom:1rem;}
+.mc-dir{display:flex;align-items:center;gap:0.4rem;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blush);text-decoration:none;font-weight:500;transition:color 0.2s;}
+.mc-dir:hover{color:var(--crimson);}
+
+/* ─── FOOTER ─── */
+footer{background:var(--crimson-deep);padding:4.5rem 5vw 2.5rem;}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:5rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.06);margin-bottom:2rem;}
+.ft-brand{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--white);font-style:italic;margin-bottom:0.5rem;}
+.ft-brand span{color:var(--blush-pale);}
+.ft-tagline{font-size:0.76rem;color:rgba(255,255,255,0.25);line-height:1.8;font-weight:300;max-width:220px;}
+.ft-col-head{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--blush-pale);margin-bottom:1.2rem;}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:0.65rem;}
+.ft-links a{font-size:0.78rem;color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.2s;font-weight:300;}
+.ft-links a:hover{color:var(--blush-pale);}
+.ft-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.ft-copy{font-size:0.68rem;color:rgba(255,255,255,0.2);font-weight:300;}
+.ft-socials{display:flex;gap:1.2rem;}
+.ft-social{width:36px;height:36px;border:1px solid rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);text-decoration:none;font-size:0.8rem;transition:all 0.2s;}
+.ft-social:hover{border-color:var(--blush);color:var(--blush-pale);}
+
+/* FLOAT */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:999;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(37,211,102,0.45);text-decoration:none;transition:transform 0.2s;}
+.wa-float:hover{transform:scale(1.1);}
+.wa-float i{color:white;font-size:1.5rem;}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.75s ease,transform 0.75s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-d1{transition-delay:0.1s;}
+.reveal-d2{transition-delay:0.2s;}
+.reveal-d3{transition-delay:0.3s;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr;gap:2rem;}
+  .hero-right{display:none;}
+  .about-section{grid-template-columns:1fr;}
+  .about-visual{height:50vw;min-height:320px;}
+  .about-content{padding:4rem 5vw;}
+  .svc-mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:220px;}
+  .sm-item:nth-child(1){grid-column:1/2;grid-row:1/2;}
+  .sm-item:nth-child(2){grid-column:2/3;grid-row:1/2;}
+  .sm-item:nth-child(3){grid-column:1/2;grid-row:2/3;}
+  .sm-item:nth-child(4){grid-column:2/3;grid-row:2/3;}
+  .sm-item:nth-child(5){grid-column:1/3;grid-row:3/4;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .contact-section{grid-template-columns:1fr;}
+  .contact-img{display:none;}
+  .contact-body{padding:4rem 5vw;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .g-item:nth-child(n){grid-column:auto;grid-row:auto;}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:2.5rem;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero-h1{font-size:clamp(3rem,14vw,5rem);}
+  .svc-head{flex-direction:column;}
+  .svc-head-right{text-align:left;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr;gap:2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="logo">
+    <span class="logo-main">Rang</span>
+    <span class="logo-sub">The House of Beauty</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-pill">Visit Us</a></li>
+  </ul>
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-left"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-line"></span>
+        <span class="hero-eyebrow-text">Ghatkopar East · Mumbai</span>
+      </div>
+      <h1 class="hero-h1">Rang<em>The House<br>of Beauty</em></h1>
+      <p class="hero-place"><i class="fas fa-location-dot"></i> &nbsp;Sai Vaibhav Building · Jhulelal Chowk</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/919082332605" target="_blank" class="btn-gold"><i class="fab fa-whatsapp"></i> &nbsp;Book Appointment</a>
+        <a href="#services" class="btn-ghost">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="h-glass-card">
+        <div class="hgc-icon"><i class="fas fa-star"></i></div>
+        <div>
+          <div class="hgc-val">93+</div>
+          <div class="hgc-label">Happy Client<br>Reviews</div>
+        </div>
+      </div>
+      <div class="h-glass-card">
+        <div class="hgc-icon"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="hgc-val" style="font-size:1.3rem;line-height:1.4;">11 AM<br>– 8:30 PM</div>
+          <div class="hgc-label">Open Every Day</div>
+        </div>
+      </div>
+      <div class="h-glass-card">
+        <div class="hgc-icon"><i class="fas fa-hand-sparkles"></i></div>
+        <div>
+          <div class="hgc-val">Nails</div>
+          <div class="hgc-label">Hair · Skin<br>& More</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><i class="fas fa-star"></i> Premium Nail Art</div>
+  <div class="strip-div"></div>
+  <div class="strip-item"><i class="fas fa-spa"></i> Aroma Manicure & Pedicure</div>
+  <div class="strip-div"></div>
+  <div class="strip-item"><i class="fas fa-scissors"></i> Korean Hair Spa</div>
+  <div class="strip-div"></div>
+  <div class="strip-item"><i class="fas fa-clock"></i> Mon–Sun · 11 AM – 8:30 PM</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-visual">
+    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1000&q=85" alt="Nail art at Rang">
+    <div class="about-float reveal">
+      <span class="af-big">93+</span>
+      <span class="af-label">Verified Google Reviews<br>from Happy Clients</span>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="eyebrow reveal">Our Story</div>
+    <h2 class="section-title reveal reveal-d1">Where Beauty<br>Meets <em>Craft</em></h2>
+    <p class="about-p reveal reveal-d2">Rang — The House of Beauty is Ghatkopar's destination for beauty that goes beyond the ordinary. Nestled in Sai Vaibhav Building at Jhulelal Chowk, we have built a space where every visit feels personal, every treatment is delivered with care, and every client leaves glowing.</p>
+    <p class="about-p reveal reveal-d2">From precision nail art to rejuvenating Korean hair spas and aromatic manicure-pedicure rituals — we bring the finest beauty experiences to you at prices that feel welcoming for everyone.</p>
+    <div class="about-highlights reveal reveal-d3">
+      <div class="ah-item">
+        <div class="ah-dot"><i class="fas fa-check"></i></div>
+        <div class="ah-text">Gentle & professional staff trained in modern techniques</div>
+      </div>
+      <div class="ah-item">
+        <div class="ah-dot"><i class="fas fa-check"></i></div>
+        <div class="ah-text">Comfortable pricing for every budget</div>
+      </div>
+      <div class="ah-item">
+        <div class="ah-dot"><i class="fas fa-check"></i></div>
+        <div class="ah-text">Nail designs tailored exactly to your vision</div>
+      </div>
+      <div class="ah-item">
+        <div class="ah-dot"><i class="fas fa-check"></i></div>
+        <div class="ah-text">Hair, skin & beauty — all under one roof</div>
+      </div>
+    </div>
+    <a href="https://wa.me/919082332605" class="btn-gold reveal reveal-d3" style="align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;"><i class="fab fa-whatsapp"></i> Book Now</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="svc-head reveal">
+    <div>
+      <div class="eyebrow">What We Offer</div>
+      <h2 class="section-title" style="margin-bottom:0;">Our <em>Services</em></h2>
+    </div>
+    <p class="svc-head-right">From everyday grooming to full beauty transformations — we do it all with love, expertise, and attention to detail.</p>
+  </div>
+  <div class="svc-mosaic reveal">
+    <div class="sm-item">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=85" alt="Nail Art">
+      <div class="sm-overlay">
+        <div class="sm-tag">Our Speciality</div>
+        <div class="sm-title">Nail Art &<br>Extensions</div>
+        <div class="sm-services">Gel Nails · Acrylics · Nail Art<br>Extensions · Nail Polish</div>
+      </div>
+    </div>
+    <div class="sm-item">
+      <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=800&q=85" alt="Manicure">
+      <div class="sm-overlay">
+        <div class="sm-tag">Hands & Feet</div>
+        <div class="sm-title">Manicure &<br>Pedicure</div>
+        <div class="sm-services">Aroma · Classic · Spa · Paraffin</div>
+      </div>
+    </div>
+    <div class="sm-item">
+      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=85" alt="Hair">
+      <div class="sm-overlay">
+        <div class="sm-tag">Hair Care</div>
+        <div class="sm-title">Hair Treatments<br>& Styling</div>
+        <div class="sm-services">Korean Spa · Smoothening · Colour</div>
+      </div>
+    </div>
+    <div class="sm-item">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=85" alt="Skin">
+      <div class="sm-overlay">
+        <div class="sm-tag">Glow Up</div>
+        <div class="sm-title">Skin & Facial<br>Treatments</div>
+        <div class="sm-services">Facials · Clean-up · Threading</div>
+      </div>
+    </div>
+    <div class="sm-item">
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&q=85" alt="Full Beauty">
+      <div class="sm-overlay">
+        <div class="sm-tag">Complete Makeover</div>
+        <div class="sm-title">Bridal &<br>Party Packages</div>
+        <div class="sm-services">Full Makeover · Party Looks · Events</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section">
+  <div class="exp-bg"></div>
+  <div class="exp-overlay"></div>
+  <div class="exp-content">
+    <div class="gold-eyebrow reveal">The Rang Experience</div>
+    <h2 class="exp-h2 reveal reveal-d1">Beauty done<br><em>right.</em></h2>
+    <p class="exp-desc reveal reveal-d2">Every service at Rang is a ritual — not just a treatment. We listen to what you want, guide you through the best options, and deliver results that exceed your expectations.</p>
+    <div class="exp-pillars reveal reveal-d2">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div>
+          <div class="pillar-title">You Talk, We Listen</div>
+          <div class="pillar-desc">We take time to understand your needs and preferences before any treatment begins.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div>
+          <div class="pillar-title">Skilled & Gentle Hands</div>
+          <div class="pillar-desc">Our professionals are trained to deliver with precision, patience, and care.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div>
+          <div class="pillar-title">Results That Wow</div>
+          <div class="pillar-desc">We deliver exactly what you imagined — and often better. That's the Rang promise.</div>
+        </div>
+      </div>
+    </div>
+    <a href="https://wa.me/919082332605" class="btn-gold reveal reveal-d3" style="text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;"><i class="fab fa-whatsapp"></i> &nbsp;Book Your Session</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="reveal">
+    <div class="eyebrow">Portfolio</div>
+    <h2 class="section-title">Nails We've <em>Created</em></h2>
+  </div>
+  <div class="gallery-grid reveal reveal-d1">
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=85" alt="Nail design 1">
+      <div class="g-hover-label">Gel Nail Art</div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?w=600&q=85" alt="Nail design 2">
+      <div class="g-hover-label">French Extensions</div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?w=600&q=85" alt="Nail design 3">
+      <div class="g-hover-label">Aroma Manicure</div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=800&q=85" alt="Nail design 4">
+      <div class="g-hover-label">Spa Pedicure</div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&q=85" alt="Nail design 5">
+      <div class="g-hover-label">Party Glam Nails</div>
+    </div>
+  </div>
+  <div class="insta-strip reveal reveal-d2">
+    <span>Follow our work on Instagram</span>
+    <a href="https://www.instagram.com/rang_thehouseofbeauty" target="_blank"><i class="fab fa-instagram"></i> @rang_thehouseofbeauty</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="reveal">
+    <div class="eyebrow">Client Love</div>
+    <h2 class="section-title">What They're <em>Saying</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="r-card reveal">
+      <span class="r-verified">Google Review</span>
+      <div class="r-stars">★★★★★</div>
+      <p class="r-quote">"I had a truly wonderful experience at Rang. I opted for the Korean hair spa and the aroma manicure & pedicure, and everything was absolutely worth the time and money."</p>
+      <div class="r-divider"></div>
+      <div class="r-name">Geeta Sachala</div>
+      <div class="r-meta">3 months ago · Verified Visit</div>
+    </div>
+    <div class="r-card reveal reveal-d1">
+      <span class="r-verified">Google Review</span>
+      <div class="r-stars">★★★★★</div>
+      <p class="r-quote">"Best ever service. The staff is very kind and gentle, very professional. Prices are very comfortable for everyone. Had a great experience with Rang."</p>
+      <div class="r-divider"></div>
+      <div class="r-name">Bhavana Tank</div>
+      <div class="r-meta">9 months ago · 3 Reviews · 4 Photos</div>
+    </div>
+    <div class="r-card reveal reveal-d2">
+      <span class="r-verified">Google Review</span>
+      <div class="r-stars">★★★★★</div>
+      <p class="r-quote">"Got my nails done here and hands down the best service received. They were interactive, understood the needs and delivered exactly — in fact better than what I asked for!"</p>
+      <div class="r-divider"></div>
+      <div class="r-name">Jalak Gala</div>
+      <div class="r-meta">2 months ago · Local Guide · 15 Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-cta reveal">
+    <a href="https://maps.app.goo.gl/ajP8UFfDhUXb7hFh8" target="_blank">
+      Read all 93+ reviews on Google &nbsp;<i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-img">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1000&q=85" alt="Rang salon interior">
+  </div>
+  <div class="contact-body">
+    <div class="eyebrow reveal">Find Us</div>
+    <h2 class="section-title reveal reveal-d1">Visit <em>Rang</em><br>Today</h2>
+    <div class="info-card reveal reveal-d2">
+      <div class="info-row">
+        <i class="fas fa-location-dot"></i>
+        <div>
+          <strong>Address</strong>
+          Shop No. 8, Ground Floor, Sai Vaibhav Building,<br>Jhulelal Chowk, Sindhu Wadi,<br>Ghatkopar East, Mumbai – 400077
+        </div>
+      </div>
+      <div class="info-row">
+        <i class="fas fa-phone"></i>
+        <div>
+          <strong>Phone</strong>
+          <a href="tel:+919082332605" style="color:var(--warm-mid);text-decoration:none;">+91 90823 32605</a>
+        </div>
+      </div>
+      <div class="info-row">
+        <i class="fas fa-clock"></i>
+        <div>
+          <strong>Hours</strong>
+          Monday – Sunday &nbsp;·&nbsp; 11:00 AM – 8:30 PM
+        </div>
+      </div>
+      <div class="info-row" style="border:none;">
+        <i class="fab fa-instagram"></i>
+        <div>
+          <strong>Instagram</strong>
+          <a href="https://www.instagram.com/rang_thehouseofbeauty" target="_blank" style="color:var(--blush);text-decoration:none;">@rang_thehouseofbeauty</a>
+        </div>
+      </div>
+    </div>
+    <div class="cta-block reveal reveal-d3">
+      <a href="https://wa.me/919082332605" target="_blank" class="cta-wa"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+      <a href="https://maps.app.goo.gl/ajP8UFfDhUXb7hFh8" target="_blank" class="cta-maps"><i class="fas fa-map"></i> Get Directions on Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-wrap">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.0!2d72.91!3d19.07!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA0JzEyLjAiTiA3MsKwNTQnMzYuMCJF!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen loading="lazy"></iframe>
+  <div class="map-card">
+    <div class="mc-title">Rang</div>
+    <div class="mc-sub">The House of Beauty</div>
+    <div class="mc-addr">Shop No. 8, Sai Vaibhav Bldg,<br>Jhulelal Chowk, Ghatkopar East,<br>Mumbai – 400077</div>
+    <a href="https://maps.app.goo.gl/ajP8UFfDhUXb7hFh8" target="_blank" class="mc-dir"><i class="fas fa-diamond-turn-right"></i> &nbsp;Get Directions</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand">Rang <span>— The House of Beauty</span></div>
+      <div class="ft-tagline">Mumbai's most-loved neighbourhood beauty destination — where every client leaves glowing.</div>
+    </div>
+    <div>
+      <div class="ft-col-head">Quick Links</div>
+      <ul class="ft-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-head">Contact</div>
+      <ul class="ft-links">
+        <li><a href="tel:+919082332605">+91 90823 32605</a></li>
+        <li><a href="#">Ghatkopar East, Mumbai</a></li>
+        <li><a href="#">Mon–Sun · 11 AM – 8:30 PM</a></li>
+        <li><a href="https://www.instagram.com/rang_thehouseofbeauty" target="_blank">@rang_thehouseofbeauty</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span class="ft-copy">© 2025 Rang — The House of Beauty · Ghatkopar East, Mumbai</span>
+    <div class="ft-socials">
+      <a href="https://www.instagram.com/rang_thehouseofbeauty" target="_blank" class="ft-social"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/919082332605" target="_blank" class="ft-social"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://maps.app.goo.gl/ajP8UFfDhUXb7hFh8" target="_blank" class="ft-social"><i class="fab fa-google"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919082332605" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+},{threshold:0.12});
+reveals.forEach(r=>observer.observe(r));
+</script>
+</body>
+</html>
